@@ -1,0 +1,268 @@
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>자원 탐정단 5.0</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f7f7ee;color:#163f38;font:17px/1.6 system-ui,sans-serif;word-break:keep-all}main{max-width:1030px;margin:auto;padding:16px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin-bottom:16px}strong{font-size:23px}button,input,textarea{font:inherit;color:inherit;padding:11px 15px;border:1px solid #d1dfd7;border-radius:15px;background:white;max-width:100%}button{cursor:pointer;font-weight:700;touch-action:manipulation}button:hover{box-shadow:0 0 0 3px #eac051}nav button{flex:1;padding:10px 2px}.on{background:#136450;color:white}section,dialog{border:0;padding:22px;border-radius:23px;background:white;margin:16px auto}dialog{width:min(470px,94%);margin:auto;color:inherit}dialog::backdrop{background:#092b28a6}.hero{background:#d9eee2;position:relative;overflow:hidden;padding-right:24%}.hero svg{position:absolute;right:0;bottom:0;width:24%}h2,h3,p{margin:4px 0 10px}small{font-weight:bold;color:#346954}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}.card{display:flex;align-items:center;text-align:left;border:0;padding:10px;border-radius:21px;gap:10px;font-size:19px}.card svg{width:44%;max-height:110px}.card small{display:block;font-size:14px}.card:nth-child(3n+1){background:#fce5c2}.card:nth-child(3n+2){background:#dcecf7}.card:nth-child(3n){background:#e8e2f6}dialog svg{width:130px;display:block;margin:auto}dialog button{margin:4px}input,textarea{width:100%;margin:6px 0}textarea{height:95px}.forest{background:#e1f2df;border-radius:20px;margin:15px 0;padding:14px}.forest svg{width:16.66%}article{padding:12px 0;border-bottom:1px solid #ddd}#msg{background:#fff2cd;border-radius:14px;padding:12px;margin:10px 0}#msg:empty{display:none}@media(max-width:680px){.grid{grid-template-columns:repeat(2,1fr);gap:7px}.card{font-size:16px;gap:4px;padding:6px}.card small{font-size:12px}main{padding:9px}body{font-size:15px}.hero{padding:15px}.hero svg{display:none}header small{font-size:11px}.row{flex-wrap:wrap}h2{font-size:21px}}@media print{nav,button,header small{display:none}textarea{height:130px}section{padding:0}}
+.meter{display:flex;gap:4px;margin-bottom:16px}.meter i{flex:1;border-radius:6px;height:30px}.tabs{margin-top:18px}.tabs button{flex:1;padding:10px 2px}.info{background:#e3f1e9}.info svg{float:right;width:18%;max-width:145px}summary{cursor:pointer;color:#12634c;font-weight:bold;padding:12px 0}.answer{white-space:pre-wrap;overflow-wrap:anywhere}button:disabled{opacity:.5}@media print{article{break-inside:avoid}}@media(max-width:500px){button{padding:10px 6px}section{padding:14px}}.option{display:block;width:100%;margin:10px 0;text-align:left;background:#eff6ef}.town{width:100%;display:block;border-radius:16px}.stats{grid-template-columns:repeat(3,1fr);text-align:center}.stats .meter{margin:6px 0}.stats i{height:18px}.play{padding:16px;margin-bottom:0}footer{text-align:right;margin:18px 0}footer button{font-size:14px}.play+.play{margin-top:0}#mission{margin-top:10px}#mission h2{margin:0}.tabs button{min-height:46px}@media(max-width:450px){nav button{font-size:13px}.stats{gap:8px}}@media(min-width:760px) and (max-height:820px){.town{max-height:131px;background:#c8ecfa}.play p{margin:2px}.play,.stats,#mission{margin-top:6px;padding:9px}.option{padding:8px;margin:6px 0}header{margin-bottom:6px}} .hud,.targets{display:flex;align-items:center;justify-content:space-between;gap:5px;margin:10px 0;flex-wrap:wrap}.hud,.layout aside{background:white;border-radius:18px;padding:10px 14px}.layout{display:grid;grid-template-columns:1.95fr 1fr;gap:12px}.board{display:grid;grid-template-columns:repeat(5,1fr);position:relative;border:5px solid #70a97a;border-radius:22px;overflow:hidden;background:#bde495}.tile{position:relative;height:clamp(76px,14vh,125px);padding:0;border-radius:0;background:transparent;border:1px solid #ffffff55}.tile:nth-child(even){background:#cceb9d}.tile svg{height:72%;width:100%;position:absolute;top:0;left:0}.tile b{position:absolute;bottom:2px;left:3%;width:94%;border-radius:14px;background:#ffffffe3;font-size:clamp(12px,1.45vw,16px)}.tile.selected{background:#ffe697;box-shadow:inset 0 0 0 4px #df8b30}.grass{color:#7eae58;font-size:24px}.pawn{position:absolute;transform:translate(-50%,-50%);width:13%;pointer-events:none;filter:drop-shadow(0 2px 2px #283e3888)}.pawn svg{width:100%;display:block}.wide,.targets button{flex:1;width:100%;margin:4px 0}.layout button,.hud button{padding:8px 6px}.layout .tile{padding:0}.feedback{margin:10px 0;padding:9px;background:#ffefc8;border-radius:14px;font-size:15px}.need{padding:8px;background:#edf5ea;border-radius:10px}.layout aside .row{margin-top:10px}.layout aside{align-self:start}.layout aside p{margin:4px 0}.layout button:disabled{opacity:.45} @media(max-width:740px){.layout{display:block}.tile{height:clamp(65px,17vw,98px)}.hud{font-size:14px}.layout aside{padding:10px}.targets{margin:2px}.pawn{width:16%}.tile b{font-size:11px}.hud button{padding:4px}}
+.lobby{background:linear-gradient(115deg,#113f3b,#206957);color:white}.lobby small,.lobby strong{color:#fae8a7}.choices,.cards5,.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}.choices:has(button:nth-child(4)){grid-template-columns:repeat(4,1fr)}.choices button,.keys button{padding:12px 4px;color:#184841}.choices .on,.spot.on{background:#11644f;color:white;outline:2px solid #e9ba52}.cards5 button{text-align:left;border-radius:22px;background:#d3eef3;padding:20px}.cards5 button:nth-child(2){background:#fee4b2}.cards5 button:nth-child(3){background:#e5dffc}.cards5 span{font-weight:900;opacity:.65}.badge5{width:56%;margin:auto}.cards5 p{font-weight:500;min-height:3.3em}.keypic{width:70px}.keys{grid-template-columns:repeat(5,1fr)}.vault{background:#eceafa}.vault article{padding:5px}.island5{position:relative;background:#7ed4e5;border-radius:22px;overflow:hidden}.island5>svg{width:100%;display:block}.spot,.trav{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font-size:clamp(12px,1.6vw,18px);box-shadow:0 4px 0 #17332b44}.s0{top:70%;left:15%}.s1{top:28%;left:35%}.s2{top:55%;left:55%}.s3{top:31%;left:83%}.s4{top:85%;left:68%}.trav{height:26px;width:26px;border-radius:50%;background:#ffe5b0;border:3px solid #583c23;pointer-events:none}.trav:after{content:'••';letter-spacing:3px;position:absolute;top:-5px;left:3px}.trav:before{content:'';position:absolute;width:30px;height:12px;top:-7px;left:-5px;background:orange;border-radius:20px 20px 0 0}.belt{background:repeating-linear-gradient(100deg,#3d565a 0 20px,#476467 20px 26px);border-block:9px solid #203937;padding:18px 0;overflow:hidden;border-radius:15px}.parcel{background:#ffd892;border:3px solid #af6b31;border-radius:10px;width:44%;text-align:center;padding:22px 5px;font-size:20px;font-weight:800;animation:slide5 linear forwards}@keyframes slide5{to{transform:translateX(127%)}}progress{width:100%;accent-color:#ec9345}.feedback:empty{display:none}#watch{font-variant-numeric:tabular-nums;color:#b3411b}.lobby #watch{color:#ffe6a5}nav button{font-size:clamp(12px,1.8vw,18px)}@media(max-width:640px){.cards5{grid-template-columns:1fr}.cards5 button{padding:12px}.badge5{float:right;width:23%}.cards5 p{min-height:0}.cards5 strong{font-size:19px}.choices{gap:4px}.choices button{font-size:14px}nav{gap:4px}nav button{white-space:normal} .island5{max-width:420px;margin:auto}}
+</style>
+<main><header><strong>자원 탐정단</strong><small>5학년 2학기 과학　·　자원과 에너지</small></header><nav></nav><div id="view"></div><footer><button onclick="if(!busy&&confirm('찾은 카드와 조사, 게임 기록을 모두 지울까요?')){seen=[];done=[];tests=[null,null,null];topic=0;initRun();record();restart(true);show(0);scrollTo(0,0)}">전체 기록 지우기</button></footer></main><dialog id="box"></dialog>
+<script>
+const $=s=>document.querySelector(s),v=$('#view'),b=$('#box')
+const art=(x)=>'<svg aria-hidden="true" viewBox="0 0 120 100"><ellipse cx="60" cy="88" rx="42" ry="6" fill="#173f3820"/><g stroke="#29483f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">'+x+'</g></svg>'
+const tree='<path fill="#bd7949" d="M54 88V49H66V88Z"/><path fill="#49ad71" d="M60 6L34 40H45L23 69H97L75 40H86Z"/><path stroke="#b9eb92" d="M51 36L60 23M43 57L50 48"/>'
+const D=[
+['공책','나무','산림','종이 속에는 가느다란 식물 섬유가 얽혀 있어요.','나무에서 섬유를 얻어 물에 풀고 얇게 펴서 말리면 종이가 돼요. 헌 종이도 다시 쓸 수 있어요.','<g transform="rotate(12 60 50)"><rect x="30" y="14" width="62" height="74" rx="6" fill="white"/><rect x="30" y="9" width="62" height="73" rx="6" fill="#ed795f"/><path d="M41 10V81"/><rect x="50" y="24" width="32" height="18" fill="#fff4d8"/></g>'],
+['수돗물','강물','물','정수장으로 보내기 전에 육지에서 흐르는 물이에요.','강에서 끌어온 물을 정수장에서 깨끗하게 만든 뒤 수도관으로 보내요. 호수의 물도 이용해요.','<path fill="#aecbd4" d="M15 30H69Q94 30 94 54H74Q74 46 65 46H15Z"/><path d="M44 29V17M30 17H58" stroke-width="7"/><path fill="#43baff" d="M84 60Q64 85 84 88Q104 85 84 60Z"/>'],
+['철제 클립','철광석','광물','자석에 붙는 철을 얻을 수 있는 돌이에요.','철광석에서 철을 얻고 가공해 가느다란 철사로 만든 뒤 구부려요.','<path d="M39 54L72 21C93 0 115 26 96 45L56 83C28 105 5 69 24 50L61 14M39 54C27 68 42 78 54 65L85 34" fill="none" stroke-width="8" stroke="#507583"/>'],
+['유리컵','규사','광물','유리를 만드는 주원료로, 석영 알갱이가 많은 모래예요.','규사에 다른 원료를 섞어 높은 온도에서 녹인 뒤 컵 모양으로 만들어요.','<path fill="#defaff" d="M26 17H94L85 84Q60 92 35 84Z"/><ellipse cx="60" cy="17" rx="34" ry="7" fill="white"/><path stroke="white" stroke-width="7" d="M41 33L45 70"/>'],
+['나무 의자','나무','산림','등받이의 구불구불한 무늬를 살펴봐요.','숲에서 얻은 통나무를 판자로 자르고 말린 다음 다듬어 조립해요.','<path d="M33 16V86M87 16V86M47 61V78M74 61V78" stroke-width="8" stroke="#885134"/><rect x="26" y="11" width="68" height="30" rx="7" fill="#de9354"/><rect x="22" y="52" width="76" height="13" rx="5" fill="#feb865"/>'],
+['논에 댄 물','저수지 물','물','둑을 쌓아 만든 저수지에 빗물을 모아 두었다가 농사에 이용해요.','저수지에 모아 둔 물을 물길로 흘려보내 벼를 길러요. 강물이나 지하수도 이용해요.','<path fill="#74c6bd" d="M11 52H109V85H11Z"/>'+[28,60,92].map(x=>'<path transform="translate('+x+' 69)" fill="#a7da47" d="M0 0Q-4 -30 -17 -41Q-3 -40 0 -24Q3 -53 16 -56Z"/>').join('')],
+['전선 속 구리','구리 광석','광물','전기가 잘 통하는 붉은빛 금속을 얻는 돌이에요.','구리 광석에서 얻은 구리를 가늘게 뽑아 전선을 만들고 겉은 절연 재료로 감싸요.','<path d="M19 78Q20 40 73 43" fill="none" stroke="#3279b4" stroke-width="23"/><path stroke="#ba5627" stroke-width="5" d="M75 37L104 27M75 43H107M75 49L103 58"/>'],
+['코르크 마개','나무껍질','산림','나무줄기 바깥쪽을 감싸고 있어요.','코르크참나무의 두꺼운 껍질을 벗겨 마개를 만들어요. 껍질이 다시 두꺼워지려면 여러 해가 걸려요.','<path fill="#cb874b" d="M32 23H88L82 79Q60 94 38 79Z"/><ellipse cx="60" cy="23" rx="28" ry="11" fill="#ffcd84"/><path d="M45 45L49 48M68 64H73M69 42H71M52 71H54"/>'],
+['우물물','지하수','물','땅속 흙이나 암석의 틈에 있어요.','땅속에 스며들어 모인 물을 우물에서 길어 올려 생활이나 농사에 이용해요.','<path fill="#b4aca2" d="M24 49H96V81Q60 96 24 81Z"/><ellipse cx="60" cy="49" rx="36" ry="9" fill="#57bada"/><path d="M30 46V25H90V46M60 27V46"/><path fill="#ef735b" d="M13 28L60 6L107 28Z"/>']]
+const resources=[
+['물','저수지의 깨끗한 물','강물, 지하수, 저수지 물','마시고 씻을 때, 논밭에 물을 댈 때 써요.','비가 오면 저수지에 물이 모여요. 하지만 가뭄이 들거나 물이 오염되면 바로 쓸 수 있는 물이 줄어요.','비가 적게 오는 해에도 같은 양을 쓰면 어떻게 될까요?','양치할 때 물을 잠그고, 남은 기름을 하수구에 버리지 않아요.','깨끗한 물이 다시 모이는 만큼 아껴 쓰고 오염을 막으면 계속 이용할 수 있어요.',1,'#288ac5'],
+['산림','숲에서 벨 수 있는 나무','나무, 나무껍질, 산에서 나는 버섯','나무로 집을 짓고 종이를 만들어요. 버섯은 먹을 수 있어요.','어린나무가 굵게 자라려면 여러 해가 걸려요. 나무를 한꺼번에 많이 베면 동물의 보금자리도 줄어요.','오늘 묘목을 심으면 내일 바로 책상을 만들 수 있을까요?','종이는 양면으로 쓰고, 나무를 벤 자리에는 새 나무를 심고 가꿔요.','나무가 자랄 시간을 주고 숲을 가꾸면서 자라는 양을 넘지 않게 베면 계속 이용할 수 있어요.',4,'#29845e'],
+['광물','광산에 남은 철광석','철광석, 구리 광석, 규사','철광석에서 얻은 철로 다리를 짓고, 구리로 전선을 만들어요. 규사는 유리의 원료예요.','광석이 자연에서 만들어져 한곳에 모이려면 아주 오랜 시간이 걸려요. 우리가 사는 동안에는 캔 만큼 다시 생기기 어려워요.','헌 철을 녹여 다시 쓰면 광산에서 새로 캐야 할 양은 어떻게 될까요?','물건을 고쳐 오래 쓰고, 다 쓴 철 캔은 따로 모아 재활용해요.','같은 광산에서 광석을 끝없이 캘 수는 없어요. 금속을 재활용하면 새로 캐는 양을 줄여 더 오래 쓸 수 있어요.',2,'#9a6541']]
+function amount(i,y,use){
+ let a=12
+ for(let j=0;j<y;j++)a=Math.min(12,Math.max(0,a-use)+(i===2?0:2))
+ return a
+}
+let seen=[],topic=0,tab=0,done=[],tests=[null,null,null],turn=0,stock=[6,6,6],historyLog=[],phase=0
+const names=['물','산림','광물'],icons=[1,4,2],colors=['#287bae','#25825b','#a35832']
+try{[seen,done,tests,turn,stock,historyLog]=JSON.parse(localStorage.detective3)||[seen,done,tests,turn,stock,historyLog]}catch{}
+function save(){try{localStorage.detective3=JSON.stringify([seen,done,tests,turn,stock,historyLog])}catch{}}
+function show(t=tab){
+ tab=t
+ $('nav').innerHTML=['자원 찾기','자원 조사','마을 게임','시간 도전'].map((s,i)=>'<button class="'+(i===t?'on':'')+'" onclick="show('+i+');scrollTo(0,0)">'+s+'</button>').join('')
+ if(t===3)return hub()
+ if(t===1)return investigate()
+ if(t===2)return game()
+ v.innerHTML='<section class="hero">'+art(tree)+'<small>첫 번째 임무　·　생활 속 단서</small><h2>이 물건은 어디에서 왔을까?</h2>자원은 우리가 살아가는 데 유용하게 쓰는 것이에요. 물건을 눌러 자연에서 얻은 자원을 찾아보세요.</section><div class="row"><b>발견한 자원 카드</b><strong>'+seen.length+' / 9</strong></div><div class="grid">'+D.map(([a,r,c,h,e,x],i)=>'<button class="card" onclick="ask('+i+')">'+art(x)+'<span>'+a+'<small>'+(seen.includes(i)?'✓ '+r:'단서 보기 →')+'</small></span></button>').join('')+'</div><p><button class="on" onclick="show(1);scrollTo(0,0)">세 가지 자원 조사하기 →</button></p>'
+}
+function meter(i,val,max=6){return '<div class="meter">'+Array.from({length:max},(_,j)=>'<i style="background:'+(j<val?colors[i]:'#dee6e4')+'"></i>').join('')+'</div>'}
+const questions=[
+['비가 거의 오지 않는 해에는 저수지의 물을 어떻게 써야 할까요?',['물이 순환하니 평소보다 더 써요.','들어오는 물이 줄었으니 사용량을 줄여요.'],1,'물이 순환해도 필요한 때에 깨끗한 물이 충분히 모이지 않을 수 있어요.'],
+['올해 나무를 많이 베었다면 무엇을 살펴야 할까요?',['새로 자라서 쓸 수 있는 나무의 양을 확인해요.','오늘 심은 묘목의 수만 확인해요.'],0,'작은 묘목은 바로 목재로 쓸 수 없어요. 자라는 시간이 필요해요.'],
+['다 쓴 철 캔을 녹여 다시 쓰면 어떤 점이 좋을까요?',['땅속에 철광석이 더 빨리 생겨요.','철광석을 새로 캐는 양을 줄일 수 있어요.'],1,'재활용하면 이미 얻은 철을 다시 쓸 수 있어요.']]
+function investigate(){
+ let i=topic,[name,subject,examples,uses,info,q,action,result,icon]=resources[i],a=tests[i], [question,opts]=questions[i]
+ v.innerHTML='<div class="row tabs">'+names.map((s,k)=>'<button class="'+(i===k?'on':'')+'" onclick="topic='+k+';investigate()">'+s+' 자원'+(done.includes(k)?' ✓':'')+'</button>').join('')+'</div><section class="info">'+art(D[icon][5])+'<small>조사 자료　·　'+name+' 자원</small><h2>'+examples+'</h2><p>'+uses+'</p>'+info+'</section><section><h3>'+subject+' · 계속 이용할 수 있을까?</h3><p>처음 양은 12칸이에요. '+['해마다 물을 쓰고 나면 비가 내려 최대 2칸이 다시 차요.','해마다 나무를 베고 나면 어린나무가 자라 최대 2칸을 채워요.','5년 동안 새로 만들어지는 철광석은 0칸으로 봐요.'][i]+'</p><small>비교를 위해 정한 모형이에요. 남은 양까지만 쓸 수 있어요.</small><div class="row tabs">'+[2,4].map(k=>'<button class="'+(a===k?'on':'')+'" onclick="tests[topic]='+k+';save();investigate()">매년 '+k+'칸씩 쓰기</button>').join('')+'</div><div aria-live="polite">'+(a?[a,6-a].map(k=>{let val=amount(i,5,k);return '<p>매년 '+k+'칸씩 → 5년 후 <b>'+val+'칸</b> 남음</p>'+meter(i,val,12)}).join('')+'<p>'+result+'</p>':'<p>사용량을 골라 5년 뒤 결과를 비교해 보세요.</p>')+'</div></section>'+(a?'<section><small>조사 확인</small><h3>'+question+'</h3>'+opts.map((o,k)=>'<button class="option" onclick="check('+k+')">'+o+'</button>').join('')+'<div id="msg" role="status"></div></section>':'')
+}
+function check(k){
+ let i=topic,ok=k===questions[i][2]
+ if(ok&&!done.includes(i)){done.push(i);save();$('.tabs').children[i].textContent=names[i]+' 자원 ✓'}
+ let next=names.findIndex((_,j)=>!done.includes(j))
+ $('#msg').innerHTML=(ok?'맞아요! ':'다시 생각해 봐요. ')+questions[i][3]+(ok?'<p>'+resources[i][6]+'</p><button class="on" onclick="topic='+Math.max(0,next)+';show('+(next<0?2:1)+');scrollTo(0,0)">'+(next<0?'초록 골짜기 시작':names[next]+' 자원 조사하기')+' →</button>':'')
+}
+const sites=[0,15,4,19,6,13,9,16],titles=['저수지','숲','광산','재활용장','텃밭','학교','다리','빗물통']
+const costs=[[3,2,0],[1,3,2],[0,2,3],[0,1,1]]
+const desc=['물을 길어 와요. 비가 오면 다시 채워져요.','목재를 얻어요. 나무를 모두 베면 묘목을 심어야 해요.','철광석에서 철을 얻어요. 광석은 다시 채워지지 않아요.','고철을 녹여 철을 얻어요. 광석을 아낄 수 있어요.','채소가 자랄 밭에 물을 대고 울타리를 세워요.','나무와 철로 교실을 짓고 식수를 마련해요.','목재와 철로 개울을 건너는 다리를 놓아요.','선택 시설 · 설치하면 비가 오는 해마다 가방에 물 2개가 들어와요.']
+let g,sel,undo=[],busy=false,hint=''
+const items=['물','목재','철'],weather=['보통','가뭄','큰비','보통','가뭄']
+function fresh(hard=false){
+ let sky=[0,...[1,2,0,1].sort(()=>Math.random()-.5)]
+ return {p:7,ap:hard?10:13,year:1,hard,sky,bag:[0,0,0],left:[hard?3:5,6,6,4],built:[false,false,false,false],seed:false,over:false,spent:0}
+}
+try{g=JSON.parse(localStorage.valley4)||fresh()}catch{g=fresh()}
+sel=g.p
+function persist(){try{localStorage.valley4=JSON.stringify(g)}catch{}}
+function restart(force=false,hard=g.hard){if(busy||(!force&&!confirm('현재 마을 게임을 지우고 새 지도를 시작할까요?')))return;g=fresh(force?false:hard);sel=g.p;hint='';undo=[];persist();game()}
+const svg=x=>'<svg viewBox="0 0 110 84" aria-hidden="true"><g stroke="#244d40" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">'+x+'</g></svg>'
+const pine=(x,y,s)=>'<g transform="translate('+x+' '+y+') scale('+s+')">'+tree+'</g>'
+function house(c){return '<path fill="#fff0bc" d="M19 36H91V75H19Z"/><path fill="'+c+'" d="M7 38L55 6L103 38Z"/><path fill="#b27842" d="M46 75V51H64V75Z"/><path fill="#8edbee" d="M25 48H38V60H25ZM72 48H85V60H72Z"/><circle cx="55" cy="26" r="6" fill="white"/>'}
+function pict(i){
+ let built=g.built[i-4]
+ if(i>=4&&!built)return svg('<path stroke-dasharray="4 5" fill="#faf2be" d="M9 36L55 17L101 36V68H9Z"/><path d="M55 55V7"/><path fill="'+(i===7?'#63bad9':'#f07846')+'" d="M55 7L90 16L55 26Z"/>')
+ return svg([
+ '<ellipse cx="55" cy="53" rx="51" ry="26" fill="'+(g.left[0]?'#56bce0':'#c18f5a')+'"/><path stroke="white" fill="none" d="M22 52q10 6 20 0t20 0M51 64q9 6 18 0t18 0"/>'+pine(5,1,.45),
+ g.left[1]?pine(-6,14,.7)+pine(40,13,.72)+pine(7,0,.9):'<path d="M45 73V49H67V73Z" fill="#c38c4b"/>',
+ '<path d="M4 72L37 13L56 34L75 8L107 72Z" fill="#9c9da1"/><path d="M36 73V46Q55 20 74 46V73Z" fill="#53443d"/><path d="M33 73V40H77V73" fill="none" stroke="#bd7842" stroke-width="7"/>',
+ house('#44a381')+'<path d="M40 44H70V74H40Z" fill="#419275"/><path stroke="white" fill="none" d="M48 61L55 51L62 65H49"/>',
+ '<path d="M8 70L28 29H86L103 70Z" fill="#ae7346"/>'+[29,55,81].map(x=>'<path transform="translate('+x+' 59)" fill="#73c451" d="M0 0Q-19 -9 -13 -23Q-3 -24 0 -11Q4 -27 15 -24Q19 -12 0 0Z"/>').join(''),
+ house('#e27648'),
+ '<path fill="#63c6df" d="M35 5H77L67 80H23Z"/><path d="M5 45Q55 8 105 45V62Q55 26 5 62Z" fill="#d49954"/><path d="M9 49V25Q55 0 101 25V49" fill="none"/>',
+ '<path fill="#569ec9" d="M25 21H85L79 76H31Z"/><ellipse cx="55" cy="21" rx="30" ry="9" fill="#abedff"/><path fill="white" d="M55 34Q34 62 55 65Q76 62 55 34Z"/>'
+ ][i])
+}
+function dist(a,b){return Math.abs(a%5-b%5)+Math.abs(Math.floor(a/5)-Math.floor(b/5))}
+const win=()=>g.built.slice(0,3).every(Boolean)
+function game(){
+ let i=sites.indexOf(sel),d=dist(g.p,sel),k=i===3?2:i
+ let board=Array.from({length:20},(_,p)=>{
+ let j=sites.indexOf(p)
+ return '<button aria-label="'+(titles[j]||'풀밭')+' '+dist(g.p,p)+'칸" onclick="choose('+p+')" class="tile '+(sel===p?'selected':'')+'">'+(j<0?'<span class="grass">⁝　⌇</span>':pict(j)+'<b>'+titles[j]+(j<4?' '+g.left[j]:g.built[j-4]?' ✓':'')+'</b>')+'</button>'
+ }).join('')
+ let card='<b>초록 골짜기 개척단</b><p>5년 안에 빨간 깃발 3곳을 완성하세요. 파란 깃발은 선택 시설이에요. 먼저 저수지에서 물을 모아 텃밭을 만들어 보세요.</p>'
+ if(i>=0){
+ let have=i<4?g.left[i]:0
+ card='<strong>'+titles[i]+'</strong><p>'+desc[i]+'</p>'
+ if(i>=4)card+=g.built[i-4]?'<b>완성했어요!</b>':'<div class="need">'+costs[i-4].map((x,j)=>x?'<b style="color:'+(x>g.bag[j]?'#aa4424':'#176247')+'">'+items[j]+' '+g.bag[j]+'/'+x+'</b>':'').join(' ')+'</div>'
+ if(d)card+='<button class="on wide" onclick="walk()" '+(d>g.ap?'disabled':'')+'>이동하기 · 행동력 '+d+'</button>'
+ else if(i<4){
+ card+=[1,3].map(n=>'<button class="wide on" onclick="act('+n+')" '+(have<n||g.ap<(n===1?1:2)?'disabled':'')+'>'+items[k]+' '+n+'개 얻기 · 행동력 '+(n===1?1:2)+'</button>').join('')
+ if(i===1&&!g.seed)card+='<button class="wide" onclick="act(0)" '+(!g.ap?'disabled':'')+'>묘목 심기 · 행동력 1<br><small>다음 해 나무 2개 추가</small></button>'
+ }else if(!g.built[i-4])card+='<button class="wide on" onclick="act(2)" '+(g.ap<2||costs[i-4].some((x,j)=>x>g.bag[j])?'disabled':'')+'>건설 · 행동력 2</button>'
+ if(d>g.ap)card+='<small>행동력이 모자라요. 해를 넘기거나 가까운 곳을 고르세요.</small>'
+ }else if(d)card='<button class="wide on" onclick="walk()" '+(d>g.ap?'disabled':'')+'>풀밭으로 이동 · 행동력 '+d+'</button>'
+ let next=g.sky[g.year]
+ v.innerHTML='<div class="hud"><b>'+(g.hard?'도전':'기본')+'　'+g.year+'/5년　행동력 '+g.ap+'</b><span>'+items.map((x,j)=>'<b style="color:'+colors[j]+'">'+x+' '+g.bag[j]+'</b>').join('　')+'</span><button onclick="help()">놀이 방법</button></div><div class="layout"><div><div class="board">'+board+'<div class="pawn" style="left:'+(g.p%5*20+10)+'%;top:'+(Math.floor(g.p/5)*25+10)+'%">'+svg('<path fill="#f6a42b" d="M31 80Q28 40 55 40Q82 40 79 80Z"/><circle cx="55" cy="38" r="26" fill="#ffdcaa"/><path fill="#f6aa34" d="M21 31H89L75 23Q72 3 55 3Q37 3 34 23Z"/><path stroke-width="5" d="M45 40V43M65 40V43"/><path fill="none" d="M50 51Q55 56 60 51"/>')+'</div></div><div class="targets">'+[4,5,6].map(j=>'<button onclick="choose('+sites[j]+')">'+titles[j]+(g.built[j-4]?' ✓':'')+'</button>').join('')+'</div></div><aside>'+(g.over?endCard():card+'<div class="feedback" role="status">'+(hint||'지도 숫자는 남은 자원, 위 숫자는 가방 속 자원이에요.')+'</div><small>'+(g.year===5?'마지막 해예요.':'내년 '+weather[next]+' · 저수지 +'+[2,0,4][next]+' / 숲 +'+((g.left[1]?1:0)+(g.seed?2:0))+' (각 최대 6)')+'</small><div class="row"><button onclick="back()" '+(!undo.length?'disabled':'')+'>되돌리기</button><button class="on" onclick="endYear()">'+(g.year===5?'결과 보기':'다음 해')+'</button></div>')+'</aside></div><div class="row"><small>마을 완성 ★　나무 3개 이상 +★　광석 3개 이상 +★</small><button onclick="restart()">새 게임</button></div>'
+}
+function help(){if(busy)return;b.innerHTML='<h2>초록 골짜기 개척단</h2><p>5년 안에 텃밭, 학교, 다리를 완성하세요. 광석과 나무를 남기면 별을 더 받아요.</p><p>① 장소를 누르고 이동하세요. 한 칸에 행동력 1이 들어요. 모든 칸을 지나갈 수 있어요.</p><p>② 자원 1개를 얻으면 행동력 1, 3개를 모으면 2가 들어요. 재활용장에서도 철을 얻어요.</p><p>③ 깃발을 누르면 가방 속 양 / 필요한 양이 보여요. 도착해서 행동력 2로 건설하세요.</p><p>④ 다음 해에는 행동력이 다시 차요. 남은 행동력은 사라져요. 가뭄에는 물이 늘지 않고 광석은 매년 그대로예요.</p><button class="on" onclick="box.close()">지도 보기</button><button onclick="box.close();restart(false,!g.hard)">'+(g.hard?'기본 13':'도전 10')+' 행동력 모드</button>';b.showModal()}
+function choose(p){if(busy||g.over)return;sel=p;hint='';game()}
+function snapshot(){undo.push(JSON.stringify(g))}
+function back(){if(busy||!undo.length)return;g=JSON.parse(undo.pop());sel=g.p;hint='직전 행동을 되돌렸어요.';persist();game()}
+async function walk(){
+ if(busy||g.over||dist(g.p,sel)>g.ap||g.p===sel)return
+ snapshot();busy=true;hint=''
+ while(g.p!==sel){g.p+=g.p%5!==sel%5?Math.sign(sel%5-g.p%5):5*Math.sign(sel-g.p);g.ap--;if(tab===2)game();await new Promise(r=>setTimeout(r,120))}
+ busy=false;persist();if(tab===2)game()
+}
+function act(n){
+ let i=sites.indexOf(g.p),k=i===3?2:i,c=n===1||n===0?1:2
+ if(busy||g.over||sel!==g.p||i<0||g.ap<c)return
+ if(n===0){if(i!==1||g.seed)return;snapshot();g.seed=true;hint='묘목을 심었어요. 다음 해에 나무가 더 자라요.'}
+ else if(i<4){if(n>g.left[i])return;snapshot();g.left[i]-=n;g.bag[k]+=n;hint=items[k]+' '+n+'개를 가방에 넣었어요.'+(i===1&&!g.left[1]?' 묘목을 심어 숲을 되살려요.':'')}
+ else{let a=costs[i-4];if(g.built[i-4]||a.some((x,j)=>x>g.bag[j]))return;snapshot();g.bag=g.bag.map((x,j)=>x-a[j]);g.built[i-4]=true;hint=titles[i]+' 완성!';if(win())g.over=true}
+ g.ap-=c;persist();game()
+}
+function endYear(){
+ if(busy||g.over)return
+ if(g.ap&&!confirm(g.year===5?'지금 게임을 끝낼까요?':'행동력이 '+g.ap+' 남았어요. 다음 해로 갈까요?'))return
+ snapshot()
+ if(g.year===5)g.over=true
+ else{let rain=[2,0,4][g.sky[g.year]];g.year++;g.ap=g.hard?10:13;g.left[0]=Math.min(6,g.left[0]+rain);g.left[1]=Math.min(6,g.left[1]+(g.left[1]?1:0)+(g.seed?2:0));g.seed=false;hint=rain?'비가 내려 저수지에 물이 모였어요.':'가뭄으로 저수지의 물이 늘지 않았어요.';if(rain&&g.built[3]){g.bag[0]+=2;hint+=' 빗물통에서 물 2개를 얻었어요.'}}
+ persist();game()
+}
+function endCard(){let stars=win()?1+(g.left[1]>=3)+(g.left[2]>=3):0;return '<strong>'+(win()?'마을 완성! '+ '★'.repeat(stars):'5년이 지났어요')+'</strong><p>숲에 나무 '+g.left[1]+'개, 광산에 광석 '+g.left[2]+'개가 남았어요.</p><p>마을 완성 시 별 1개, 나무와 광석을 각각 3개 이상 남기면 별을 하나씩 더 받아요.</p><p>재활용한 철 '+(4-g.left[3])+'개만큼 새 광석을 아꼈어요.</p><button onclick="restart(true)">기본 다시 하기</button><button class="on" onclick="restart(false,true)">도전 모드</button>'}
+function ask(i){
+let [a,r,c,h,e,x]=D[i]
+let choices=[i,(i+1)%9,(i+2)%9].sort(()=>Math.random()-.5)
+b.innerHTML='<div class="row"><strong>'+a+'</strong><button onclick="box.close()">닫기</button></div>'+art(x)+'<small>관찰 단서</small><p>'+h+'</p><h3>단서에 맞는 자원은 무엇일까요?</h3><div id="opts">'+choices.map(j=>'<button onclick="answer('+i+','+j+')">'+D[j][1]+'</button>').join('')+'</div><div id="msg" role="status"></div>'
+b.showModal();if(seen.includes(i))answer(i,i)}
+function answer(i,j){
+let [a,r,c,h,e]=D[i]
+if(i!==j){b.querySelector('#msg').textContent=D[j][1]+' 대신 다른 자원을 찾아볼까요? '+h;return}
+if(!seen.includes(i)){seen.push(i);save();show()}
+$('#opts').innerHTML='<b>'+r+' · '+c+' 자원</b>'
+b.querySelector('#msg').innerHTML=e+'<p><button class="on" onclick="box.close()">카드 발견 완료 ✓</button></p>'}
+const modes=['무인도 생존','자원 분류 타이쿤','자원 방탈출']
+let clock,mode=-1,limit=10,tip='',deadline=0
+function initRun(){clock={until:0,minutes:10,points:[0,0,0],wins:[0,0,0],isle:null,belt:null,room:null}}
+initRun()
+try{clock=JSON.parse(localStorage.rsc5)||clock}catch{}
+function record(){try{localStorage.rsc5=JSON.stringify(clock)}catch{}}
+function remain(){return Math.max(0,Math.ceil((clock.until-Date.now())/1000))}
+function fmt(n){return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')}
+const btn=(label,action,off=false,cl='')=>'<button class="'+cl+'" '+(off?'disabled':'')+' onclick="if(allowed()){'+action+'}">'+label+'</button>'
+function allowed(){if(clock.until&&!remain()){finish();return false}return true}
+function finish(){mode=-1;deadline=0;record();v.innerHTML='<section class="hero"><small>도전 종료</small><h2>우리의 자원 탐험 기록</h2>어떤 선택이 자원을 아끼는 데 도움이 되었나요?</section>'+results()+'<button onclick="clearRun()">새 시간으로 시작하기</button>'}
+function clearRun(){if(confirm('세 게임의 이번 도전 기록을 지울까요?')){initRun();record();show(3)}}
+function results(){return '<section>'+modes.map((m,i)=>'<article><b>'+m+'</b>　'+clock.points[i]+'점 · 성공 '+clock.wins[i]+'회</article>').join('')+'<small>생존은 구조 성공, 분류는 18개 통과, 방탈출은 최종 문 열기가 성공 기준이에요.</small></section>'}
+function hub(){
+ mode=-1;deadline=0
+ if(!allowed())return
+ v.innerHTML='<section class="lobby"><small>자원 탐정단　/　시간 도전</small><h2>어떤 임무에 도전할까요?</h2>'+(clock.until?'<strong id="watch">'+fmt(remain())+'</strong> 남음 · 게임을 바꿔도 시간은 계속 흘러요.':'<p>게임을 처음 고르면 시간이 시작돼요. 시간 안에 자유롭게 바꿔 보세요.</p><div class="choices">'+[5,10,15,20].map(n=>btn(n+'분','limit='+n+';hub()',false,limit===n?'on':'')).join('')+'</div>')+'</section><div class="cards5">'+modes.map((m,i)=>btn('<span>0'+(i+1)+'</span><div class="badge5">'+[land(),art(D[0][5]),safePic()][i]+'</div><strong>'+m+'</strong><p>'+['섬을 탐험하고 신호탑을 세워 10일을 버텨요.','움직이는 물건을 분류하고 연속 정답에 도전해요.','세 연구실을 조사하고 비밀 번호를 풀어요.'][i]+'</p><b>'+([clock.isle,clock.belt,clock.room][i]?'이어 하기':'도전하기')+' →</b>','enter('+i+')')).join('')+'</div>'+(clock.until?results()+'<button onclick="clearRun()">시간 다시 설정</button>':'')
+}
+function enter(i){if(!clock.until){clock.minutes=limit;clock.until=Date.now()+limit*60000}mode=i;tip='';deadline=0;draw();scrollTo(0,0)}
+function draw(){
+ if(!allowed())return
+ let body=[island,sorter,escapeRoom][mode]()
+ v.innerHTML='<div class="hud">'+btn('‹ 게임 선택','hub()')+'<b>'+modes[mode]+'</b><strong id="watch">'+fmt(remain())+'</strong><b>'+clock.points[mode]+'점</b></div>'+body
+ record()
+}
+function note(){return '<div class="feedback" role="status">'+tip+'</div>'}
+function again(){return '<div class="choices">'+btn('다시 도전','retry()')+btn('다른 게임','hub()',false,'on')+'</div>'}
+function retry(){clock[['isle','belt','room'][mode]]=null;enter(mode)}
+function land(){return svg('<rect width="110" height="84" rx="14" fill="#7ed4e5" stroke="none"/><ellipse cx="54" cy="55" rx="50" ry="24" fill="#ffdb93"/><ellipse cx="54" cy="49" rx="43" ry="20" fill="#9dd773"/>'+pine(0,0,.64)+pine(28,5,.55)+'<path fill="#f2984c" d="M52 63L74 32L98 63Z"/><path d="M67 63L74 49L81 63Z" fill="#784331"/>')}
+function safePic(){return svg('<rect x="18" y="5" width="75" height="74" rx="10" fill="#7089a6"/><rect x="26" y="13" width="59" height="58" rx="6" fill="#b5d0dc"/><circle cx="52" cy="42" r="18" fill="#fff0ac"/><path d="M52 26V36M52 48V58M36 42H46M58 42H68M77 35V50" stroke-width="5"/>')}
+const parts=['샘물','열매','목재','광석'],places=['샘','열매 숲','나무 숲','동굴','야영지']
+const recipes=[['빗물통',2,1,'비가 오면 물 +3'],['낚싯대',2,0,'매일 식량 +1'],['오두막',3,1,'매일 체력 +1'],['신호탑',4,3,'10일째 구조 요청']]
+function island(){
+ let s=clock.isle??={day:1,ap:3,hp:5,bag:[3,3,0,0],src:[6,6,8,5],made:[],pos:4,sky:[0,...mix([1,2,0,3,1,0,1,2,0])],end:'',seed:0}
+ if(s.end)return '<section><h2>'+s.end+'</h2><p>섬에 남은 나무 '+s.src[2]+'개 · 광석 '+s.src[3]+'개</p>숲이 줄면 열매도 부족해져요. 묘목을 심고 광석은 필요한 만큼만 캐 보세요.'+again()+'</section>'
+ let p=s.pos
+ return '<div class="hud"><b>'+s.day+'일 / 10일　'+['맑음','비','가뭄','폭풍'][s.sky[s.day-1]]+'　체력 '+s.hp+'/5　행동 '+s.ap+'/3</b><b>'+['물','식량','목재','광석'].map((n,i)=>n+' '+s.bag[i]).join(' · ')+'</b></div><div class="layout"><div><div class="island5">'+land()+places.map((n,i)=>btn(n+(i<4?' '+s.src[i]:''),'clock.isle.pos='+i+';draw()',false,'spot s'+i+(p===i?' on':''))).join('')+'<div class="trav" style="left:'+ [15,35,55,83,68][p]+'%;top:'+ [58,16,43,19,73][p]+'%"></div></div><small>장소를 눌러 이동해요. 이동은 무료예요. 숫자는 섬에 남은 양이에요.</small></div><aside><b>10일째까지 신호탑을 세우고 살아남기</b><p>밤마다 물과 식량을 1개씩 써요. 부족하면 각각 체력 2를 잃어요.</p>'+(p===4?recipes.map(([name,w,o,e],i)=>btn((s.made.includes(i)?'✓ ':'')+name+' · 나무 '+w+' 광석 '+o+'<br><small>'+e+'</small>','survive('+i+')',!s.ap||s.made.includes(i)||s.bag[2]<w||s.bag[3]<o,'wide')).join(''):btn(parts[p]+' 최대 3개 채집','survive(4)',!s.ap||!s.src[p],'on wide')+(p===2?btn('묘목 심기 · 내일 나무 +3','survive(5)',!s.ap||s.seed,'wide'):''))+'<small>채집·제작·심기마다 행동 1 사용</small>'+note()+btn(s.day===10?'구조 확인':'밤 보내기','survive(6)',false,'on wide')+'</aside></div>'
+}
+function survive(a){
+ let s=clock.isle,p=s.pos
+ if(s.end||(!s.ap&&a!==6))return
+ if(a<4){let [name,w,o]=recipes[a];if(s.made.includes(a)||s.bag[2]<w||s.bag[3]<o)return;s.bag[2]-=w;s.bag[3]-=o;s.made.push(a);tip=name+' 완성!';clock.points[0]+=15}
+ if(a===4){if(!s.src[p])return;let n=Math.min(3,s.src[p]);s.bag[p]+=n;s.src[p]-=n;tip=parts[p]+' '+n+'개를 모았어요.'}
+ if(a===5){s.seed=3;tip='내일 나무가 3개 늘어요.'}
+ if(a!==6)s.ap--
+ else{
+ let has=x=>s.made.includes(x)
+ if(has(1))s.bag[1]++
+ for(let j of [0,1])if(s.bag[j])s.bag[j]--;else s.hp-=2
+ if(s.hp>0&&has(2))s.hp=Math.min(5,s.hp+1)
+ clock.points[0]+=5
+ if(s.hp<=0)s.end='체력이 다했어요.'
+ else if(s.day===10){s.end=has(3)?'구조 성공!':'신호탑이 없어 배가 지나갔어요.';if(has(3)){clock.wins[0]++;clock.points[0]+=100+s.src[3]*5}}
+ else{
+ let w=s.sky[s.day++];s.ap=w===3?2:3
+ s.src[0]=Math.min(6,s.src[0]+[1,4,0,1][w]);if(w===1&&has(0))s.bag[0]+=3
+ s.src[2]=Math.min(8,s.src[2]+s.seed+(s.src[2]?1:0));s.seed=0
+ if(s.src[2]>=3)s.src[1]=Math.min(6,s.src[1]+2)
+ tip=['샘에 물이 조금 모였어요.','비가 내려 샘에 물이 모였어요.','가뭄으로 샘에 물이 늘지 않아요.','폭풍으로 오늘은 행동이 2번뿐이에요.'][w]+(s.src[2]<3?' 나무가 부족해 열매가 자라지 않아요.':'')
+ }}
+ draw()
+}
+const groups=['물','산림','광물']
+const deck=[
+[['강물',1],['지하수',1],['통나무',2],['나무껍질',2],['철광석',4],['구리 광석',4]],
+[['수돗물',1],['논에 대는 물',1],['나무 책장',2],['종이의 나무 섬유',2],['전선 속 구리',4],['유리컵의 규사',4]],
+[['나무 자루와 철제 삽날',6],['나무 의자와 철제 나사',6],['유리병과 안에 담긴 물',5],['철제 물통과 안에 담긴 물',5],['나무통과 그 안의 물',3],['종이와 종이에 묻은 물',3]]]
+const mix=a=>a.slice().sort(()=>Math.random()-.5)
+function sorter(){
+ let s=clock.belt??={queue:deck.flatMap((x,i)=>mix(x).map(y=>[...y,i])),combo:0,right:0,best:0,mask:0,wrong:0}
+ if(!s.queue.length)return '<section><h2>18개 분류 완료!</h2>최고 연속 정답 '+s.best+'개 · 다시 푼 횟수 '+s.wrong+'회'+again()+'</section>'
+ let [label,mask,level]=s.queue[0],ms=[12000,10000,9000][level]
+ if(!deadline)deadline=Date.now()+ms
+ let left=Math.max(0,deadline-Date.now())
+ return '<section><div class="row"><strong>'+(level+1)+'단계 · '+['자원 구분','쓰임 찾기','두 자원 조합'][level]+'</strong><b>완료 '+s.right+'/18　연속 '+s.combo+'</b></div><p>'+(level===2?'표시된 두 재료에 해당하는 자원을 모두 누르고 확인하세요.':'표시된 재료에 해당하는 자원을 하나 눌러요.')+'</p><div class="belt"><div class="parcel" style="animation-duration:'+ms+'ms;animation-delay:-'+(ms-left)+'ms">'+label+'</div></div><progress id="speed" max="'+ms+'" value="'+left+'"></progress><div class="choices">'+groups.map((x,j)=>btn(x+' 자원','classify('+j+')',false,s.mask&(1<<j)?'on':'')).join('')+'</div>'+(level===2?btn('조합 확인','judge(clock.belt.mask)',!s.mask,'wide on'):'')+note()+'<small>오답은 뒤에 다시 나와요. 화면에 적힌 재료만 생각하세요.</small></section>'
+}
+function classify(j){let s=clock.belt;if(s.queue[0][2]!==2)return judge(1<<j);s.mask^=1<<j;draw()}
+function judge(ans){
+ let s=clock.belt,q=s.queue.shift()
+ if(!q)return
+ if(ans===q[1]&&Date.now()<=deadline){s.combo++;s.right++;s.best=Math.max(s.best,s.combo);clock.points[1]+=10+Math.min(s.combo,5);tip='정답! '+q[0]+' 분류 성공.';if(!s.queue.length)clock.wins[1]++}
+ else{s.wrong++;s.combo=0;s.queue.push(q);tip=q[0]+' → '+groups.filter((x,i)=>q[1]&(1<<i)).join(' · ')+' 자원. 다시 도전해요.'}
+ deadline=0;s.mask=0;draw()
+}
+const rand=n=>Math.floor(Math.random()*n)
+function newRoom(){
+ let a=6+rand(4),rain=1+rand(3),use=4+rand(2),trees=5+rand(4),grow=1+rand(3),cut=3+rand(2),ore=7+rand(3),need=4+rand(3),reuse=1+rand(3)
+ return {r:0,clues:[['아침에 물이 '+a+'칸 있었어요.','마을에 '+use+'칸을 보냈어요.','비로 '+rain+'칸이 더 모였어요.'],['작년에 큰 나무가 '+trees+'그루였어요.','목재로 '+cut+'그루를 썼어요.','어린나무 중 '+grow+'그루가 큰 나무로 자랐어요.'],['광산에 광석이 '+ore+'개 있어요. 광석 1개로 철 1개를 얻어요.','다리에 철 '+need+'개가 필요해요.','필요한 철 중 '+reuse+'개는 재활용으로 마련했어요.']],digits:[a-use+rain,trees-cut+grow,ore-need+reuse],seen:[],code:'',order:mix([0,1,2]),errors:0,locks:mix([0,1,2]),solved:false}
+}
+const lockQs=[['비가 와도 쓸 물이 부족한 까닭은?','물이 오염될 수 있어서','비는 모두 마실 수 있어서'],['숲을 오래 이용하려면?','자란 양을 살피며 베기','묘목을 심자마자 베기'],['광산이 오래가게 하려면?','고철을 다시 쓰기','새 광석만 계속 캐기']]
+function escapeRoom(){
+ let s=clock.room??=newRoom(),r=s.r
+ if(s.solved)return '<section><h2>연구소 탈출 성공!</h2><p>금고 번호 '+s.code+' · 다시 시도한 횟수 '+s.errors+'</p>'+again()+'</section>'
+ let final=r===3,body=''
+ if(!final){
+ body='<div class="choices">'+[['수위계','수도관','우량계'],['숲 지도','벌목 일지','성장 기록'],['광산 지도','설계도','고철 상자']][r].map((x,i)=>btn((s.seen.includes(i)?'✓ ':'')+x,'inspectClue('+i+')')).join('')+'</div>'+s.seen.map(j=>'<article>'+s.clues[r][j]+'</article>').join('')
+ if(s.seen.length===3&&!s.unlocked)body+='<p>'+lockQs[r][0]+'</p>'+[s.locks[r]%2,1-s.locks[r]%2].map(j=>btn(lockQs[r][j+1],'unlock('+j+')',false,'wide')).join('')
+ if(s.unlocked)body+='<p>남은 '+['물의 칸 수','큰 나무 수','광석 수'][r]+'를 누르세요.</p>'
+ }else body='<p>발견한 숫자　'+groups.map((n,i)=>n+' '+s.digits[i]).join('　')+'</p><b>금고 순서　'+s.order.map(i=>groups[i]).join(' → ')+'</b><h2>'+s.code.padEnd(3,'＿')+'</h2>'
+ return '<section class="vault"><div class="row"><strong>'+(final?'마지막 금고':(r+1)+'번 방 · '+groups[r]+' 연구실')+'</strong><div class="keypic">'+safePic()+'</div></div>'+(final?'':'세 곳을 눌러 단서를 모으세요.')+body+((final||s.unlocked)?'<div class="keys">'+Array.from({length:10},(_,j)=>btn(j,'digit('+j+')')).join('')+'</div>':'')+note()+'</section>'
+}
+function inspectClue(j){let s=clock.room;if(!s.seen.includes(j))s.seen.push(j);tip='';draw()}
+function unlock(j){let s=clock.room;if(j){s.errors++;tip=resources[s.r][7]}else{s.unlocked=true;tip='잠금 장치가 켜졌어요.'}draw()}
+function digit(j){
+ let s=clock.room
+ if(s.r<3){
+ if(j!==s.digits[s.r]){tip=['처음 양에서 쓴 양을 빼고 비로 모인 양을 더해요.','작년 나무에서 벤 나무를 빼고 자란 나무를 더해요.','필요한 철에서 재활용한 철을 빼면 새로 캘 양이에요.'][s.r];s.errors++}
+ else{clock.points[2]+=30;tip=groups[s.r]+' 연구실 숫자 '+j+' 획득!';s.r++;s.unlocked=false;s.seen=[]}
+ }else{s.code+=j;if(s.code.length===3){if(s.code===s.order.map(i=>s.digits[i]).join('')){s.solved=true;clock.wins[2]++;clock.points[2]+=Math.max(10,60-5*s.errors)}else{s.code='';s.errors++;tip='금고 순서를 확인하세요.'}}}
+ draw()
+}
+setInterval(()=>{
+ if(tab!==3||!clock.until||!$('#watch'))return
+ if(!allowed())return
+ $('#watch').textContent=fmt(remain())
+ if(mode===1&&deadline){if(deadline<=Date.now())judge(-1);else if($('#speed'))$('#speed').value=deadline-Date.now()}
+},120)
+
+show(3)
+</script></html>
